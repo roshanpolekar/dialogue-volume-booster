@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Dialog Volume Booster",
+  "version": "0.1.0",
+  "description": "Enhances dialogue clarity and balances audio levels using intelligent compression.",
+  "author": "Roshan Polekar",
+  "homepage_url": "https://dialogvolumebooster.blogspot.com",
+  "permissions": ["storage", "scripting", "activeTab", "tabs"],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dialog Volume Booster",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "background": { "service_worker": "service-worker.js" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
